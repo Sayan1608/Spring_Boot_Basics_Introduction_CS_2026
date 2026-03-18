@@ -1,6 +1,6 @@
 package com.cs.introduction;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import com.cs.introduction.impl.EmailNotificationService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -8,11 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class IntroductionApplication implements CommandLineRunner {
 
-    @Autowired
-    PaymentService paymentService;
 
-    @Autowired
-    PaymentService paymentService1;
 
     public static void main(String[] args) {
         SpringApplication.run(IntroductionApplication.class, args);
@@ -20,8 +16,7 @@ public class IntroductionApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        paymentService.pay();
-        System.out.println(paymentService.hashCode());
-        System.out.println(paymentService1.hashCode());
+        NotificationService notificationService = new EmailNotificationService();
+        notificationService.sendNotification("Hello, this is a test notification!");
     }
 }
