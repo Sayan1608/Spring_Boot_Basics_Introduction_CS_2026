@@ -1,12 +1,11 @@
 package com.cs.introduction.impl;
 
 import com.cs.introduction.NotificationService;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.context.annotation.Primary;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 @Component
-@Qualifier("emailNotificationService")
+@ConditionalOnProperty(name = "notification.service.type", havingValue = "email")
 public class EmailNotificationService implements NotificationService {
     @Override
     public void sendNotification(String message) {

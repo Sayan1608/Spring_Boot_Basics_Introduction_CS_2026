@@ -9,7 +9,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class IntroductionApplication implements CommandLineRunner {
     private final NotificationService notificationService;
 
-    public IntroductionApplication(@Qualifier("smsNotificationService") NotificationService notificationService) {
+    public IntroductionApplication(NotificationService notificationService) {
         this.notificationService = notificationService;
     }
 
