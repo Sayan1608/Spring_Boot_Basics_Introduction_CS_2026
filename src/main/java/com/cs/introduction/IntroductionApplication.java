@@ -1,6 +1,6 @@
 package com.cs.introduction;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -9,7 +9,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class IntroductionApplication implements CommandLineRunner {
     private final NotificationService notificationService;
 
-    public IntroductionApplication(NotificationService notificationService) {
+    public IntroductionApplication(@Qualifier("smsNotificationService") NotificationService notificationService) {
         this.notificationService = notificationService;
     }
 
